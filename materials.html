@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <title>學習資料列表</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, "Microsoft JhengHei", sans-serif;
+      background: #f4f6f8;
+      color: #222;
+    }
+
+    .page {
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 40px;
+    }
+
+    .back-btn {
+      text-decoration: none;
+      background: #222;
+      color: white;
+      padding: 10px 16px;
+      border-radius: 10px;
+    }
+
+    .section {
+      background: white;
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    .section h2 {
+      margin-top: 0;
+      margin-bottom: 16px;
+      font-size: 28px;
+      border-left: 6px solid #222;
+      padding-left: 12px;
+    }
+
+    .file-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .file-list li {
+      margin-bottom: 12px;
+    }
+
+    .file-link,
+    .category-link {
+      display: block;
+      text-decoration: none;
+      color: #222;
+      background: #f8f9fb;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid #e5e7eb;
+      transition: 0.2s;
+    }
+
+    .file-link:hover,
+    .category-link:hover {
+      background: #eef2f7;
+      transform: translateY(-1px);
+    }
+
+    .empty {
+      color: #666;
+      margin: 0;
+    }
+
+    .layout {
+      display: flex;
+    }
+
+    /* 左側欄 */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 260px;
+      height: 100vh;
+
+      background: #222;
+      color: white;
+      padding: 20px;
+      box-sizing: border-box;
+
+      overflow-y: auto;
+    }
+
+    .sidebar h2 {
+      margin-top: 0;
+    }
+
+    .sidebar-section {
+      margin-top: 20px;
+    }
+
+    .sidebar-section h3 {
+      font-size: 16px;
+      margin-bottom: 8px;
+    }
+
+    .sidebar ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .sidebar li {
+      font-size: 14px;
+      color: #ddd;
+    }
+
+    /* 按鈕 */
+    .sidebar-btn {
+      display: block;
+      margin-top: 20px;
+      text-decoration: none;
+      background: white;
+      color: #222;
+      padding: 10px;
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    /* 右側內容 */
+    .main-content {
+      margin-left: 260px;
+      width: calc(100% - 260px);
+    }
+
+    /* 修正原本置中問題 */
+    .page {
+      max-width: none;
+      margin: 40px 0;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="layout">
+
+    <!-- 左側欄 -->
+    <aside class="sidebar">
+      <h2 id="userName">👤 使用者</h2>
+
+      <div class="sidebar-section">
+        <h3>⭐ 收藏</h3>
+        <ul>
+          <li>尚未有收藏</li>
+        </ul>
+      </div>
+
+      <div class="sidebar-section">
+        <h3>🕒 瀏覽紀錄</h3>
+        <ul>
+          <li>尚未有紀錄</li>
+        </ul>
+      </div>
+
+      <a href="/logout" class="sidebar-btn">登出</a>
+    </aside>
+
+    <!-- 右側 -->
+    <main class="main-content">
+      <div class="page">
+    <div class="header">
+      <h1>學習資料列表</h1>
+      <a class="back-btn" href="/dashboard" id="adminTopBtn">回後台</a>
+    </div>
+
+    <div class="section">
+      <h2>公告</h2>
+      <ul class="file-list" id="noticeList"></ul>
+      <p class="empty" id="noticeEmpty" style="display:none;">目前沒有公告檔案</p>
+    </div>
+
+    <div class="section">
+      <h2>分類區</h2>
+      <ul class="file-list" id="categoryList"></ul>
+      <p class="empty" id="categoryEmpty" style="display:none;">目前沒有分類資料夾</p>
+    </div>
+  </div>
+
+  <script>
+    async function loadMaterials() {
+      try {
+        const res = await fetch('/api/materials');
+        const data = await res.json();
+
+        const noticeList = document.getElementById('noticeList');
+        const categoryList = document.getElementById('categoryList');
+        const noticeEmpty = document.getElementById('noticeEmpty');
+        const categoryEmpty = document.getElementById('categoryEmpty');
+
+        if (data.files.length === 0) {
+          noticeEmpty.style.display = 'block';
+        } else {
+          data.files.forEach(file => {
+            const li = document.createElement('li');
+            li.innerHTML = `
+              <a class="file-link" href="/database/${encodeURIComponent(file)}" target="_blank">
+                ${file}
+              </a>
+            `;
+            noticeList.appendChild(li);
+          });
+        }
+
+        if (data.folders.length === 0) {
+          categoryEmpty.style.display = 'block';
+        } else {
+          data.folders.forEach(folder => {
+            const li = document.createElement('li');
+            li.innerHTML = `
+              <a class="category-link" href="/materials/${encodeURIComponent(folder)}">
+                ${folder}
+              </a>
+            `;
+            categoryList.appendChild(li);
+          });
+        }
+
+      } catch (error) {
+        alert('讀取資料失敗');
+        console.error(error);
+      }
+    }
+
+    loadMaterials();
+
+    async function loadUser() {
+      try {
+        const res = await fetch('/api/me');
+        const user = await res.json();
+        document.getElementById('userName').textContent = '👤 ' + user.username;
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    loadUser();
+
+    async function controlAdminUI() {
+      try {
+        const res = await fetch('/api/me');
+        const user = await res.json();
+
+        if (user.role !== 'admin') {
+
+          // ❌ 隱藏右上
+          const btn2 = document.getElementById('adminTopBtn');
+          if (btn2) btn2.style.display = 'none';
+        }
+
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    controlAdminUI();
+
+
+  </script>
+    </main>
+  </div>
+</body>
+</html>

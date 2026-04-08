@@ -1,0 +1,33 @@
+<!DOCTYPE html> <!-- 宣告這是 HTML5 文件 -->
+<html lang="zh-Hant"> <!-- 設定整個網頁語言為繁體中文 -->
+<head> <!-- 頁面設定區（不會直接顯示在畫面上） -->
+  <meta charset="UTF-8"> <!-- 設定編碼為 UTF-8（支援中文） -->
+  <title>登入畫面</title> <!-- 瀏覽器分頁上顯示的標題 -->
+
+  <!-- 連接 CSS --> <!-- 註解：說明下面這行是載入樣式 -->
+  <link rel="stylesheet" href="/style.css"> <!-- 引入外部 CSS 檔案（樣式） -->
+</head> <!-- head 結束 -->
+<body> <!-- 網頁主要內容開始（會顯示在畫面上） -->
+
+  <div class="login-box"> <!-- 外層容器（用來包住整個登入框） -->
+    <h1>會員登入</h1> <!-- 標題文字 -->
+
+    <form action="/login" method="POST"> <!-- 建立表單，送資料到 /login，用 POST 方法 -->
+      <div class="form-group"> <!-- 表單區塊（帳號） -->
+        <label>帳號</label> <!-- 顯示「帳號」文字 -->
+        <input type="text" name="username" required> <!-- 帳號輸入欄位（必填） -->
+      </div> <!-- 帳號區塊結束 -->
+
+      <div class="form-group"> <!-- 表單區塊（密碼） -->
+        <label>密碼</label> <!-- 顯示「密碼」文字 -->
+        <input type="password" name="password" required> <!-- 密碼輸入欄位（隱藏輸入內容） -->
+      </div> <!-- 密碼區塊結束 -->
+
+      <button type="submit">登入</button> <!-- 送出表單的按鈕 -->
+    </form> <!-- 表單結束 -->
+
+    <!-- <p class="hint">測試：admin / 1234</p> <!-- 提示測試帳號密碼 -->
+  </div> <!-- 登入框容器結束 -->
+
+</body> <!-- 主體結束 -->
+</html> <!-- 整個 HTML 文件結束 -->

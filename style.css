@@ -1,0 +1,53 @@
+body { /* 整個網頁的主體樣式 */
+  margin: 0; /* 移除瀏覽器預設的外距 */
+  font-family: Arial, "Microsoft JhengHei", sans-serif; /* 設定字體（優先 Arial，其次微軟正黑體） */
+  background: #f4f6f8; /* 設定背景顏色（淺灰色） */
+  height: 100vh; /* 高度設為整個畫面高度（viewport height） */
+  display: flex; /* 使用 flex 排版 */
+  justify-content: center; /* 水平置中 */
+  align-items: center; /* 垂直置中 */
+} /* body 結束 */
+
+.login-box { /* 登入框容器 */
+  width: 320px; /* 設定寬度 */
+  background: rgb(255, 255, 255); /* 背景顏色為白色 */
+  padding: 30px; /* 內距（內容與邊框距離） */
+  border-radius: 12px; /* 圓角 */
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12); /* 陰影效果 */
+} /* login-box 結束 */
+
+h1 { /* 標題樣式 */
+  text-align: center; /* 文字置中 */
+  margin-bottom: 20px; /* 底部間距 */
+} /* h1 結束 */
+
+.form-group { /* 表單區塊（帳號/密碼） */
+  margin-bottom: 15px; /* 每個欄位之間的間距 */
+} /* form-group 結束 */
+
+input { /* 所有輸入框 */
+  width: 100%; /* 寬度撐滿父容器 */
+  padding: 10px; /* 內距（讓輸入比較好看） */
+  border: 1px solid #ccc; /* 邊框（淺灰色） */
+  border-radius: 8px; /* 圓角 */
+} /* input 結束 */
+
+button { /* 按鈕樣式 */
+  width: 100%; /* 寬度撐滿 */
+  padding: 12px; /* 內距 */
+  border: none; /* 移除預設邊框 */
+  border-radius: 8px; /* 圓角 */
+  background: black; /* 背景顏色黑色 */
+  color: white; /* 文字顏色白色 */
+  cursor: pointer; /* 滑鼠變成手指（可點擊） */
+} /* button 結束 */
+
+button:hover { /* 滑鼠移到按鈕上時 */
+  opacity: 0.9; /* 透明度變 0.9（有變暗效果） */
+} /* hover 效果結束 */
+
+.hint { /* 提示文字（測試帳密） */
+  text-align: center; /* 文字置中 */
+  margin-top: 15px; /* 上方間距 */
+  color: gray; /* 字體顏色灰色 */
+} /* hint 結束 */
